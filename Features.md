@@ -13,4 +13,11 @@ Data sources:
 - app.config (ConnectionStrings, AppSettings)
 - sql database
 
+Planned:
+
+- max/min field lengths
+- regex field validation
+- runtime config
+- change notifications
+
 
