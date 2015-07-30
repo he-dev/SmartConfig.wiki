@@ -2,6 +2,8 @@ Welcome to the SmartConfig!
 
 **SmartConfig** is a simple to use configuration utility that can save you hours developing configurations over and over again. It is easily set-up and ready to use. Currently it can read two most popular sources which are the app.config file and a SQL Server database. SmartConfig has two dependencies: Newtonsoft.JSON and Entity Framework.
 
+It is available as a NuGet package.
+
 Features:
 - Strongly typed values.
 - Supports the most common types: value types, JSON, XML, colors, enums, DateTime, string.
