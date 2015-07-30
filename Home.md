@@ -4,7 +4,7 @@ Welcome to the SmartConfig!
 
 It is available as a NuGet package.
 
-Features:
+## Features
 - Strongly typed values.
 - Supports the most common types: value types, JSON, XML, colors, enums, DateTime, string.
 - Value validation (on load and on update).
@@ -15,7 +15,7 @@ Features:
 - Multiple data sources: app.config (read-only) (connectionsStrings & appSettings), SQL database (read-write)
 - Extendibility. You can write your own data source and value converters.
 
-Examples:
+## Example
 
 Let's assume we'd like to use a database for the configuration. 
 
@@ -90,11 +90,12 @@ CREATE TABLE [dbo].[Table]
    [Value] NVARCHAR(MAX) NULL, 
    PRIMARY KEY ([Environment], [Name], [Version])
 )
+```
 
 And we're done!
 
 ```cs
-    Console.WriteLine(ExampleDbConfig.Welcome);
+Console.WriteLine(ExampleDbConfig.Welcome);
 ```
 
-
+Good coding!
