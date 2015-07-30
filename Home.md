@@ -31,6 +31,8 @@ A configuration is simple static class with static fields and/or nested classes 
 
 If you provide a name for the SmartConfig it will become a part of the key and thus allows to group settings by configuration if there is more the one.
 
+...[in construction]
+
 
 
 
