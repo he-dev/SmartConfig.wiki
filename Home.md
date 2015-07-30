@@ -42,7 +42,7 @@ static class ExampleAppConfig
 }
 ```
 
-A configuration is simple static class with static fields and/or nested classes inside. The names of the fields and nested classes are used to build keys. The types of the fields are used to validate the values.
+A configuration is simple static class with static fields and/or nested classes inside. The names of the fields and nested classes are used to build keys. The types of the fields are used to validate the values. SmartConfig will read all the values from the specified data source and assign them to the provided fields.
 
 Next we need to load it:
 
