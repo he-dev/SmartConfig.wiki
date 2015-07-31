@@ -1,36 +1,47 @@
 Welcome to the SmartConfig!
 
-**SmartConfig** is a simple to use configuration utility that can save you hours developing configurations over and over again. It is easily set-up and ready to use. Currently it can read two most popular sources which are the app.config file and a SQL Server database. SmartConfig has two dependencies: Newtonsoft.JSON and Entity Framework.
+## TL;DR
+**SmartConfig** is a simple to use configuration framework.
 
-It is available as a NuGet package.
+## Why another one?
+Because I did't find anything simplier and more powerful! **SmartConfig**'s main goal is simplicity. A configuration should be set up in few minutes but most of the time we spend hours writing them over and over again. It's over.
+
+## How does it work?
+**SmartConfig** is just a static class with a bunch of static fields that are filled with values from the source you specify. Currently it can read the two most popular ones: the _App.config_ file and a _SQL Server_ database. It is however very easy to add your own source.
+
+## Where can I get it?
+You can install the current pre-release version via the NuGet package manager: _Install-Package SmartConfig -Pre_
+https://www.nuget.org/packages/SmartConfig/
 
 ## Features
 - Strongly typed values.
 - Supports the most common types: value types, JSON, XML, colors, enums, DateTime, string.
 - Value validation (on load and on update).
-- Optional and nullable values.
-- Multiple environments when using a database. Yan specify different values for different environments.
-- Versioning when using a database. You can specify different version for each value so that you can still run an older version of you application.
-- Multiple configurations when using a database.
+- Optional & default settings.
+- Extendable filters. The most simple setting contains only a name and a value. If you need additional criteria for finding them you can add more columns like Environment or Version.
+- Multiple configurations in a single storage.
 - Multiple data sources: app.config (read-only) (connectionsStrings & appSettings), SQL database (read-write)
 - Extendibility. You can write your own data source and value converters.
 
-## Example
+### Example
 
-Let's assume we'd like to use a database for the configuration. 
+Let's assume we'd like to use a database for our configuration and we want to use different settings for each  environments and version.
 
-The first thing to do is to define a connection string in the app.config file as usual:
+The first thing to do is to define a connection string in the app.config file:
 
-### app.config
+## app.config
 ```xml
 <connectionStrings>
     <add name="ExampleDb" connectionString="..." />
 </connectionStrings>
+<appSettings>
+    <add key="Environment" value="Example" />
+</appSettings>
 ```
 
-To be able to use it we'll create the first SmartConfig:
+To read this connection string we'll create the first SmartConfig by defining a static class with the SmartConfigAttribute. We define one nested class that will represent the _connectionStrings_ section in the app.config. The ExampleDb field is the name of the connection string.
 
-### ExampleAppConfig.cs
+## ExampleAppConfig.cs
 ```cs
 [SmartConfig]
 static class ExampleAppConfig
@@ -38,26 +49,31 @@ static class ExampleAppConfig
     public static class ConnectionStrings
     {
         public static string ExampleDb;
-    }    
+    } 
+    public static class AppSettings
+    {   
+        public static string Environment;
+    }
 }
 ```
 
-A configuration is simple static class with static fields and/or nested classes inside. The names of the fields and nested classes are used to build keys. The types of the fields are used to validate the values. SmartConfig will read all the values from the specified data source and assign them to the provided fields.
+It is important vor validation that we use the right data types for the fields. SmartConfig is able to parse a lot of various data types. If you don't find what you need you can write your own converter and let SmartConfig use it.
 
 Next we need to load it:
 
-### Program.cs
+## Program.cs
 ```cs
 SmartConfigManager.Load(typeof(ExampleAppConfig), new AppConfig());
 ```
-In the first parameter we specify which configuration we want to load and in the second parameter its data source which is in this case the app.config file.
+In the first parameter we specify which configuration we want to load and in the second parameter its data source which is in this case the app.config file. That's all. We can now use it.
 
-Now we can create our database configuration.
+Now we create our database configuration.
 
-To read a welcome message we could create this configuration:
+To read a welcome message we create a configuration like this one:
 
 ```cs
-[SmartConfig(Name = "ExampleApp", Version = "1.0.0")]
+[SmartConfig(Name = "ExampleApp")
+[CustomKey("Version=1.0.0")]
 static class ExampleDbConfig
 {
     [Optional]
@@ -67,19 +83,19 @@ static class ExampleDbConfig
 
 Here we specify that the configuration's name is "ExampleApp" (in case we had others) and its version is the "1.0.0". 
 
-We also set a default value here in case there is no configuration. It is possible because we marked this field as optional. Without this attribute SmartConfig would throw an exeption if we didn't provide a value.
+We also set a default value here in case there is value in the source. It is possible because we marked this field as optional. Without this attribute SmartConfig would throw an exeption if we didn't provide a value.
 
 Finaly we load it:
 
 ```cs
-SmartConfigManager.Load(typeof(ExampleDbConfig), new SqlServer()
+SmartConfigManager.Load(typeof(ExampleDbConfig), new SqlClient<BasicConfigElement>()
 {
     ConnectionString = ExampleAppConfig.ConnectionStrings.ExampleDb,
     TableName = "ExampleConfigTable"
 });
 ```
 
-In this case we use a SqlServer as a data source. We use the connection string from the previous configuration and we need to specify the table name of our configuration. It is created like this:
+We use the SqlClient as a data source. We use the connection string from the previous configuration and we need to specify the table name of our configuration. The table looks like this:
 
 ```sql
 CREATE TABLE [dbo].[Table]
@@ -92,10 +108,60 @@ CREATE TABLE [dbo].[Table]
 )
 ```
 
+There is however one catch in this load procedure. The environment is missing. Let's extend it because the BasingConfigElement provides only a Name and a Value.
+
+As we work with the Entity Framework we create a new Entity so that SmartConfig can load the additional criteria:
+
+```cs
+public partial class CustomConfigElement : BasicConfigElement, IEnvironment, IVersion
+{
+    [Key]
+    [StringLength(50)]
+    [Column(Order = 2)]
+    public string Environment { get; set; }
+
+    [Key]
+    [StringLength(50)]
+    [Column(Order = 3)]
+    public string Version { get; set; }
+}
+```
+
+We also need to extend the loading part:
+
+```cs
+SmartConfigManager.Load(typeof(ExampleDbConfig2), new SqlClient<CustomConfigElement>()
+{
+    ConnectionString = ExampleAppConfig.ConnectionStrings.ExampleDb,
+    TableName = "ExampleConfigTable",
+    Keys = new Dictionary<string, string>() 
+    {
+        { CommonKeys.Environment, ExampleAppConfig.AppSettings.Environment } 
+    },
+    FilterBy = FilterBy
+});
+```
+
+The environment is added as a part of a complex key.
+
+The last step is to add filters for the two additional criteria. For this we create a static method and assign it to the FilterBy property of the SqlClient.
+
+```cs
+private static IEnumerable<CustomConfigElement> FilterBy(IEnumerable<CustomConfigElement> elements, KeyValuePair<string, string> keyValue)
+{
+    switch (keyValue.Key)
+    {
+    case CommonKeys.Environment: return CommonFilters.FilterByEnvironment(elements, keyValue.Value).Cast<CustomConfigElement>();
+    case CommonKeys.Version: return CommonFilters.FilterBySemanticVersion(elements, keyValue.Value).Cast<CustomConfigElement>();
+    default: throw new IndexOutOfRangeException("Filter function not found.");
+    }
+}
+```
+
 And we're done!
 
 ```cs
-Console.WriteLine(ExampleDbConfig.Welcome);
+Console.WriteLine(ExampleDbConfig.GoodBye);
 ```
 
 Good coding!
