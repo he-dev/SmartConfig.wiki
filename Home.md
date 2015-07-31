@@ -98,7 +98,7 @@ SmartConfigManager.Load(typeof(ExampleDbConfig), new SqlClient<BasicConfigElemen
 We use the SqlClient as a data source. We use the connection string from the previous configuration and we need to specify the table name of our configuration. The table looks like this:
 
 ```sql
-CREATE TABLE [dbo].[Table]
+CREATE TABLE [dbo].[ExampleConfigTable]
 (
    [Environment] NVARCHAR(50) NOT NULL , 
    [Version] NVARCHAR(50) NOT NULL, 
