@@ -151,7 +151,7 @@ SmartConfigManager.Load(typeof(ExampleDbConfig), new SqlClient<BasicConfigElemen
     Keys = new Dictionary<string, string>() 
     {
         { CommonKeys.Environment, ExampleAppConfig.AppSettings.Environment } 
-    },,
+    },
     FilterBy = FilterBy
 });
 ```
