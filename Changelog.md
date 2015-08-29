@@ -1,6 +1,6 @@
-_[Under Construction]_
+_[Needs an update]_
 
-# v1.1.0-alpha
+# v2.0.0
 - Added write support for appSettings section in app.config
 - Added write support for connectionStrings section in app.config
 
