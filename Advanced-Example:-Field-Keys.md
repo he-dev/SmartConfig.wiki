@@ -1,3 +1,7 @@
+
+## !!! This section needs an update for **SmartConfig v2** !!!
+
+
 # How to use custom field keys?
 
 Here we'll go one step further and see how to use custom field keys so that we can add different settings for all kinds of environments or versions.
