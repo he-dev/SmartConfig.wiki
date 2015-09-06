@@ -1,2 +1,2 @@
-*test1
-**test2
+[[link1]]
+[[lin2]]
