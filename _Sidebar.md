@@ -1,2 +1,2 @@
-* [[link1]]
+* [[Introduction]]
 * [[lin2]]
