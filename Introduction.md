@@ -53,7 +53,7 @@ Player1.LastSong.Position|3.14
 ##Values
 In the example above we didn't just use `string`s for our settings but a `bool` and a `decimal`. All settings in SmartConfig are strongly typed. You don't need to worry about converting them into other types. SmartConfig handles it for you. It supports the most popular types and provides an interface to add your own custom converters if you should need one. What's more it can validate the values too.
 
-##Loading
+##Loading Settings
 It is not necessary to constantly initialize your settings and `new` some class everywhere you need some setting. You load all settings at the beginning. This has the advantange that you will be notified about invalid settings before the application is running and you can correct them immediately rather then sometime later during runtime an error occurs because of something missing or having and invalid value.
 
 If we would store our settings in a `XML`:
