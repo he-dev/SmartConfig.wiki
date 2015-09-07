@@ -53,7 +53,7 @@ Configuration.LoadSettings(typeof(MusicPlayerConfig), new XmlSource()
 });
 ```
 
-### Load settings from Db
+### Load settings from Database
 
 ```cs
 Configuration.LoadSettings(typeof(MusicPlayerConfig), new DbSource()
