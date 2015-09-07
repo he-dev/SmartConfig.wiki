@@ -6,7 +6,7 @@ This section explains how **`SmartConfig`** works.
 - [Names](#Names)
 - [Values](#Values)
 
-## Settings
+##Settings
 All settings are stored in table format with at least two columns _Name_ & _Value_:
 
 Name|Value
@@ -15,7 +15,7 @@ Setting1|Value1
 
 If you need additional criteria for selecting settings like _Environment_ or _Version_ you should take a look at the Composite Key section.
 
-## Names _(aka Keys)_
+##Names _(aka Keys)_
 Each setting needs a name. Unlike other configuration systems SmartConfig doesn't use hardcoded strings for them which is one of its strengts. Instead, you create a `static class` with `static` fields that describe the configuration. The root class of the configuration requires also a special `SmartConfigAttribute`. The structure of this class is then used to automatically generate keys for each setting:
 
 ```cs
