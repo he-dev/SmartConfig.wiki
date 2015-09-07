@@ -1,3 +1,7 @@
+This section explains how to use **`SmartConfig`**.
+
+---
+
 With **`SmartConfig`** you can use various data sources for your settings. 
 
 It currently supports:
