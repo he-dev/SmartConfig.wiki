@@ -55,6 +55,12 @@ Configuration.LoadSettings(typeof(MusicPlayerConfig), new XmlSource()
 
 ### Load settings from Database
 
+Name|Value
+----|-----
+MinimizeOnClose|true
+LastSong.Name|Lorem ipsum
+LastSong.Position|3.14
+
 ```cs
 Configuration.LoadSettings(typeof(MusicPlayerConfig), new DbSource()
 {
