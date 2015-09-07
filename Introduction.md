@@ -2,9 +2,9 @@
 
 This section explains how **`SmartConfig`** works.
 
-- [Settings](#Settings)
-- [Names](#Names)
-- [Values](#Values)
+- [Settings](##Settings)
+- [Names](##Names)
+- [Values](##Values)
 
 ##Settings
 All settings are stored in table format with at least two columns _Name_ & _Value_:
