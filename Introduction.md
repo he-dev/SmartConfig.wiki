@@ -3,10 +3,10 @@
 This section explains how **`SmartConfig`** works.
 
 - [Settings](#settings)
-- [Names](##names)
-- [Values](##Values)
+- [Names](#names)
+- [Values](#values)
 
-##Settings
+## Settings
 All settings are stored in table format with at least two columns _Name_ & _Value_:
 
 Name|Value
@@ -15,7 +15,7 @@ Setting1|Value1
 
 If you need additional criteria for selecting settings like _Environment_ or _Version_ you should take a look at the Composite Key section.
 
-##Names _(aka Keys)_
+## Names
 Each setting needs a name. Unlike other configuration systems SmartConfig doesn't use hardcoded strings for them which is one of its strengts. Instead, you create a `static class` with `static` fields that describe the configuration. The root class of the configuration requires also a special `SmartConfigAttribute`. The structure of this class is then used to automatically generate keys for each setting:
 
 ```cs
@@ -54,6 +54,6 @@ Player1.MinimizeOnClose|true
 Player1.LastSong.Name|Lorem ipsum
 Player1.LastSong.Position|3.14
 
-##Values
+## Values
 In the example above we didn't just use `string`s for our settings but a `bool` and a `decimal`. All settings in SmartConfig are strongly typed. You don't need to worry about converting them into other types. SmartConfig handles it for you. It supports the most popular types and provides an interface to add your own custom converters if you should need one. What's more it can validate the values too.
 
