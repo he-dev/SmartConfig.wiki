@@ -2,21 +2,17 @@
 
 This section explains how **`SmartConfig`** works.
 
-- [Settings](#Settings)
-- [Names](#names)
-- [Values](#values)
+---
 
-## Settings
-All settings are stored in table format with at least two columns _Name_ & _Value_:
+Settings are stored in tabular form with at least two columns `Name` & `Value`:
+
+_How to use additional criteria like `Environment` or `Version` see `Composite Keys & Filters`._
 
 Name|Value
 ----|-----
 Setting1|Value1
 
-If you need additional criteria for selecting settings like _Environment_ or _Version_ you should take a look at the Composite Key section.
-
-## Names
-Each setting needs a name. Unlike other configuration systems SmartConfig doesn't use hardcoded strings for them which is one of its strengts. Instead, you create a `static class` with `static` fields that describe the configuration. The root class of the configuration requires also a special `SmartConfigAttribute`. The structure of this class is then used to automatically generate keys for each setting:
+Each setting is identified by a name (aka key). Unlike other configuration systems **`SmartConfig`** doesn't use hardcoded strings. Instead, you create a `static class` with `static` fields that describe the configuration. The root class of the configuration requires however the `SmartConfigAttribute`. The structure of this class is then used to automatically generate names:
 
 ```cs
 [SmartConfig]
@@ -32,19 +28,21 @@ static class MusicPlayerConfig
 }
 ```
 
+The coresponding table:
+
 Name|Value
 ----|-----
 MinimizeOnClose|true
 LastSong.Name|Lorem ipsum
 LastSong.Position|3.14
 
-As you probably noticed the name of the root class is not a part of name. This is because it usually is not required but if you want to use multiple configurations you can specify a custom name via the `SmartConfigAttribute` and SmartConfig will prefix all your settings with this name:
+By default the name of the root class is not a part of the name. You can change this behaviour by setting the `Name` property of the `SmartConfigAttribute` and it will be used to prefix setting names. The name must be a valid `C#` identifier. This means any name that is valid for a class name is a valid name:
 
 ```cs
 [SmartConfig(Name = "Player1")]
 static class MusicPlayerConfig
 {
-    // skipped
+    // omitted
 }
 ```
 
@@ -54,6 +52,6 @@ Player1.MinimizeOnClose|true
 Player1.LastSong.Name|Lorem ipsum
 Player1.LastSong.Position|3.14
 
-## Values
-In the example above we didn't just use `string`s for our settings but a `bool` and a `decimal`. All settings in SmartConfig are strongly typed. You don't need to worry about converting them into other types. SmartConfig handles it for you. It supports the most popular types and provides an interface to add your own custom converters if you should need one. What's more it can validate the values too.
+In **`SmartConfig`** values are strongly typed so you don't need to worry about converting them into `int`s or `enum`s etc. It supports the most popular types and `json` already. In addition it allows you to validate and constrain them with regula expressions, formats or ranges.
 
+_How to create your own converters see Custom Converters_
