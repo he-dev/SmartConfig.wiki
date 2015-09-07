@@ -8,6 +8,8 @@ It currently supports:
 - `XML`
 - `Database`
 
+### Load settings from app.config
+
 When using the `AppConfigSource` you can read/write the `connectionStrings` and `appSettings` sections. A configuration for this data source requires at least one of the two special nested classes for each of the sections:
 
 ```cs
@@ -28,8 +30,6 @@ static class MusicPlayerConfig
 ```
 
 Loading setings is similar for all data sources. You only need to pay attention to the additional properties that they required:
-
-### Load settings from app.config
 
 ```cs
 Configuration.LoadSettings(typeof(MusicPlayerConfig), new AppConfigSource());
