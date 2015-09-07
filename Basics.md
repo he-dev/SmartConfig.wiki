@@ -1,12 +1,12 @@
 # Basics
 
-With **`SmartConfig`** you can use various data sources for the settings. 
+With **`SmartConfig`** you can use various data sources for your settings. 
 
 It currently supports:
 
-- `AppConfigSource`
-- `XmlSource`
-- `DbSource`
+- `app.config`
+- `XML`
+- `Database`
 
 When using the `AppConfigSource` you can read/write the `connectionStrings` and `appSettings` sections. A configuration for this data source requires at least one of the two special nested classes for each of the sections:
 
