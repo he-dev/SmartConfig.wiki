@@ -1,5 +1,3 @@
-# Basics
-
 With **`SmartConfig`** you can use various data sources for your settings. 
 
 It currently supports:
