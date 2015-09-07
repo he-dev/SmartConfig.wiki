@@ -2,7 +2,7 @@
 
 This section explains how **`SmartConfig`** works.
 
-- [Settings][#settings]
+- [Settings](#settings)
 - [Names](##names)
 - [Values](##Values)
 
