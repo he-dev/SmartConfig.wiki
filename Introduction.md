@@ -1,5 +1,3 @@
-# Introduction
-
 This section explains how **`SmartConfig`** works.
 
 ---
