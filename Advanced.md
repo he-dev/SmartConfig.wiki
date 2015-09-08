@@ -1,4 +1,4 @@
-This section explains how to extend **`SmartConfi`**
+This section explains how to extend **`SmartConfig`**
 
 ---
 
