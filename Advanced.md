@@ -74,6 +74,17 @@ Configuration.LoadSettings(typeof(MusicPlayerConfig), new DbSource<CustomSetting
 });
 ```
 
+The data source constructor requires a type for a setting. To use custom keys you need to create a new type derived from `Setting` and specify the keys as properties:
+
+```cs
+public class CustomSetting : Setting
+{
+    public string Environment { get; set; }
+
+    public string Version { get; set; }
+}
+```
+
 If you don't want to or if it is not necessary to specify setting for each key combination you can use an asterisk `*` for default settings if a particular key value is not found:
 
 Environment|Version|Name|Value
