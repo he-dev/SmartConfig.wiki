@@ -6,7 +6,7 @@ With **`SmartConfig`** you can use various data sources for your settings.
 
 It currently supports:
 
-- [`app.config`](#app.config)
+- [`app.config`](#app+config)
 - `XML`
 - `Database`
 
