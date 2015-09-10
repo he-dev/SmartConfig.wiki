@@ -74,4 +74,6 @@ Configuration.LoadSettings(typeof(MusicPlayerConfig), new DbSource<CustomSetting
 });
 ```
 
+If you don't want to or if it is not necessary to specify setting for each key combination you can use an asterisk `*` for default settings if a particular key value is not found.
+
 ## Converters
