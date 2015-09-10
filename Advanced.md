@@ -47,7 +47,7 @@ TEST|2.1.0|LastSong.Position|3.14
 
 The last step is to tell **`SmartConfig`** what to do with them by adding `KeyProperties` where you set the name of the key and the filter function. **`SmartConfig`** provides already some popular names via the `KeyNames` class and some filters via the `Filters` class:
 
-```cd
+```cs
 Configuration.LoadSettings(typeof(MusicPlayerConfig), new DbSource<CustomSetting>()
 {
 	ConnectionString = MusicPlayerAppConfig.ConnectionStrings.MusicPlayerDb,
