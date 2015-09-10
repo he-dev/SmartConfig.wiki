@@ -1,5 +1,13 @@
-This section explains how to extend **`SmartConfig`**
+This section explains how to use and extend **`SmartConfig`**'s more advanced features:
+
+* [Constraints](#constraints)
+* [Custom Keys & Filters](#)
+* [Converters](#converters)
 
 ---
 
-[TODO]
+## Constraints
+
+## Custom Keys & Filters
+
+## Converters
