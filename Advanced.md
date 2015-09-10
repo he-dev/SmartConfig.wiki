@@ -82,3 +82,16 @@ TEST|*|MinimizeOnClose|false
 TEST|2.1.0|MinimizeOnClose|true
 
 ## Converters
+
+As values are serialized to strings they need to be converted into objects. This is the part where converters come in. They provide an interface for de/serializing settings. **`SmartConfig`** already provides converters for some of the most common types. In addition it has one custom converter for complex types that uses `Json` for serialization. For native types and for types supported by your own converter there is no need to do anything because **`SmartConfig`** will pick it based on the type of the field. 
+
+If you want to use a special converter for some field you need to add the `ObjectConverterAttribute`:
+
+```cs
+[SmartConfig]
+public static class ExampleConfig
+{
+    [ObjectConverter(typeof(JsonConverter))]
+    public static List<int> Numbers;
+}
+```
