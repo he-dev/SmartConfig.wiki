@@ -1,1 +1,7 @@
-Welcome to the SmartConfig wiki!
+Welcome to the **`SmartConfig`** help pages!
+
+Chose a section to start using it:
+
+* [Introduction]
+* [Basics]
+* [Advanced]
