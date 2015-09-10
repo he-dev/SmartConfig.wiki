@@ -6,13 +6,13 @@ With **`SmartConfig`** you can use various data sources for your settings.
 
 It currently supports:
 
-- `app.config`
+- [`app.config`](#app.config)
 - `XML`
 - `Database`
 
-### Load settings from app.config
+##App.config
 
-When using the `AppConfigSource` you can read/write the `connectionStrings` and `appSettings` sections. A configuration for this data source requires at least one of the two special nested classes for each of the sections:
+You've learned in the [[Introduction]] that you need to define static classes and fields that are used to create keys. This applies to all data sources with a small exception as far as the `app.config` is concered. Its structure requires to interpret the first nested class slightly differently. Here at the first level only two special names are allowed: `ConnectionStrings` and `AppSettings`:
 
 ```cs
 [SmartConfig]
