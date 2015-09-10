@@ -71,7 +71,7 @@ MinimizeOnClose|true
 LastSong.Name|Lorem ipsum
 LastSong.Position|3.14
 
-...and the right data source which is in this case the `Dbsource`. It requires a connection string (you can take it from the `app.config` that you load like in the example above and the table name:
+...and the right data source which is in this case the `Dbsource`. It requires a connection string _(you can take it from the `app.config` that you load like in the example above)_ and the table name:
 
 ```cs
 Configuration.LoadSettings(typeof(MusicPlayerConfig), new DbSource()
