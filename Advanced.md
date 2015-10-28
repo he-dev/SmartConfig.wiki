@@ -52,24 +52,10 @@ Configuration.LoadSettings(typeof(MusicPlayerConfig), new DbSource<CustomSetting
 {
 	ConnectionString = MusicPlayerAppConfig.ConnectionStrings.MusicPlayerDb,
 	SettingsTableName = "MusicPlayerSetting",
-	KeyProperties = new Dictionary<string, KeyProperties>()
+	KeyProperties = new []
 	{
-		{ 
-			KeyNames.EnvironmentKeyName, 
-			new KeyProperties() 
-			{ 
-				Value = "TEST", 
-				Filter = Filters.FilterByString 
-			} 
-		},
-		{ 
-			KeyNames.VersionKeyName, 
-			new KeyProperties() 
-			{ 
-				Value = "2.1.0", 
-				Filter = Filters.FilterByVersion 
-			} 
-		},
+	    new KeyProperties(KeyNames.EnvironmentKeyName, "TEST", Filters.FilterByString),
+	    new KeyProperties(KeyNames.VersionKeyName, "2.1.0", Filters.FilterByVersion)
 	}
 });
 ```
@@ -103,6 +89,6 @@ If you want to use a special converter for some field you need to add the `Objec
 public static class ExampleConfig
 {
     [ObjectConverter(typeof(JsonConverter))]
-    public static List<int> Numbers;
+    public static List<int> Numbers { get; set; }
 }
 ```
