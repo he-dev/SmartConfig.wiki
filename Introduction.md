@@ -20,8 +20,8 @@ static class MusicPlayerConfig
 
     public static class LastSong
     {
-        public static string Name;
-        public static decimal Position;
+        public static string Name { get; set; }
+        public static decimal Position { get; set; }
     }
 }
 ```
