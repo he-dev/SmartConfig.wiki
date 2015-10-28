@@ -20,13 +20,13 @@ static class MusicPlayerConfig
 {
     public static class ConnectionStrings
     {
-        public static string MusicPlayerDb;
+        public static string MusicPlayerDb { get; set; }
     }
 
     public static class AppSettings
     {
-        public static string Name;
-        public static decimal Position;
+        public static string Name { get; set; }
+        public static decimal Position { get; set; }
     }
 }
 ```
