@@ -81,6 +81,7 @@ LastSong.Position|3.14
 
 With databases you use the `DbSource`. It requires a connection string and the name of the setting table:
 
+```cs
 [SmartConfig]
 static class MusicPlayerConfig
 {
