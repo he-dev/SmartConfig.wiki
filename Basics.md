@@ -2,9 +2,7 @@ This section explains how to use **`SmartConfig`**.
 
 ---
 
-With **`SmartConfig`** you can use various data sources for your settings. 
-
-It currently supports:
+With **`SmartConfig`** you can use several data sources for your settings. It currently supports:
 
 - [`app.config`](#app-config)
 - [`XML`](#xml)
@@ -12,7 +10,7 @@ It currently supports:
 
 ## App.config
 
-You've learned in the [[Introduction]] that you need to define static classes and fields that are used to create keys. This applies to all data sources with a small exception as far as the `app.config` is concered. Its structure requires to interpret the first nested class slightly differently. Here at the first level only two special names are allowed: `ConnectionStrings` and `AppSettings`:
+You've learned in the [[Introduction]] that you need to define static classes and properties that are used to create keys. The `AppConfigSource` however requires you define at least one of the two nested classes the specify which `app.config` section the settings apply to: `ConnectionStrings` and/or `AppSettings`.
 
 ```cs
 [SmartConfig]
@@ -31,10 +29,10 @@ static class MusicPlayerConfig
 }
 ```
 
-Loading setings is similar for all data sources. You only need to pay attention to the additional properties that they required.
+Loading setings is similar for all data sources. You only need to pay attention to the additional properties that the particul data source may require. The default data source is the `AppConfigSource` so don't have to specify anything else to use it.
 
 ```cs
-Configuration.LoadSettings(typeof(MusicPlayerConfig), new AppConfigSource());
+Configuration.LoadSettings(typeof(MusicPlayerConfig));
 ```
 
 ## XML
@@ -50,20 +48,30 @@ To load configuration from a `XML` like this one:
 </smartConfig>
 ```
 
-...you need to use the the `XmlSource` that requires a `FileName`:
+you need to specify a custom data source `XmlSource` that requires a `FileName` as a parameter:
 
 ```cs
-Configuration.LoadSettings(typeof(MusicPlayerConfig), new XmlSource()
+[SmartConfig]
+static class MusicPlayerConfig
 {
-    FileName = "MusicPlayerConfig.xml"
-});
+    public static class Properties
+    {
+        public static IDataSource { get; } = new XmlSource("C:\Examples\MusicPlayerConfig.xml");
+    }
+
+    // ... settings
+}
 ```
 
-It can be either relative or absolute path.
+Then you can load it with this simple call:
+
+```cs
+Configuration.LoadSettings(typeof(MusicPlayerConfig));
+```
 
 ## Database
 
-In order to use a configuration stored in a database you need a table:
+In order to use a configuration stored in a database you need a table like this one:
 
 Name|Value
 ----|-----
@@ -71,12 +79,22 @@ MinimizeOnClose|true
 LastSong.Name|Lorem ipsum
 LastSong.Position|3.14
 
-...and the right data source which is in this case the `Dbsource`. It requires a connection string _(you can take it from the `app.config` that you load like in the example above)_ and the table name:
+With databases you use the `DbSource`. It requires a connection string and the name of the setting table:
+
+[SmartConfig]
+static class MusicPlayerConfig
+{
+    public static class Properties
+    {
+        public static IDataSource { get; } = new DbSource("name=MyConnectionString", "ExampleTable");
+    }
+
+    // ... settings
+}
+```
+
+Then you can load it with this simple call:
 
 ```cs
-Configuration.LoadSettings(typeof(MusicPlayerConfig), new DbSource()
-{
-    ConnectionString = "<omitted>",
-    SettingsTableName = "MusicPlayerSetting"
-});
+Configuration.LoadSettings(typeof(MusicPlayerConfig));
 ```
