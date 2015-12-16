@@ -28,11 +28,11 @@ By choosing a xml you need to specify additional attributes:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
-<smartConfig>
-  <setting name="MinimizeOnClose" environment="TEST" version="2.1.0">true</setting>
-  <setting name="LastSong.Name" environment="TEST" version="2.1.0">Lorem ipsum</setting>
-  <setting name="LastSong.Position" environment="TEST" version="2.1.0">3.14</setting>
-</smartConfig>
+<SmartConfig>
+  <Setting Name="MinimizeOnClose" Environment="TEST" Version="2.1.0">true</Setting>
+  <Setting Name="LastSong.Name" Environment="TEST" Version="2.1.0">Lorem ipsum</Setting>
+  <Setting Name="LastSong.Position" Environment="TEST" Version="2.1.0">3.14</Setting>
+</SmartConfig>
 ```
 
 In case of a database you just need more columns:
