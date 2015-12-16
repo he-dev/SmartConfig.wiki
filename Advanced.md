@@ -1,3 +1,5 @@
+_this section is being updated..._
+
 This section explains how to use and extend **`SmartConfig`**'s more advanced features:
 
 * [Constraints](#constraints)
