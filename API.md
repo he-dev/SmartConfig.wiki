@@ -6,5 +6,5 @@ Test page...
 
 Result|Name|Description
 ------|----|-----------
-*Configuration*|Load(Type)|Loads the specified configuraiton type
+Configuration|**Load(Type)**|Loads the specified configuraiton type
 
