@@ -1,6 +1,8 @@
 Test page...
 
-# `Configuration` Class
+# Configuration Class
+
+## Methods
 
 Returns|Name|Description
 -------|----|-----------
