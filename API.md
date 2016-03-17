@@ -4,7 +4,7 @@ Test page...
 
 ## Methods
 
-Type|Result|Name|Description
-----|------|----|-----------
-static|Configuration|Load(Type)|Loads the specified configuraiton type
+Result|Name|Description
+------|----|-----------
+*Configuration*|Load(Type)|Loads the specified configuraiton type
 
