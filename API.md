@@ -3,6 +3,7 @@
 ## Methods
 
 ### `Load`
+
 Initializes a configuration to load.
 
 > **`configurationType`** ``Type`` - Configuration type to load.
