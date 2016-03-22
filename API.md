@@ -4,7 +4,7 @@
 
 ### `Load`
 
-Initializes a configuration to <span style="color: red;">load</span>.
+Initializes a configuration to <strong style="color: red;">load</strong>.
 
 > **`configurationType`** ``Type`` - Configuration type to load.
 
